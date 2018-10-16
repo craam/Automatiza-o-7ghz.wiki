@@ -94,7 +94,7 @@ function GetRADec(object)
 
 Inicia a conexão entre o SkyX e a montagem e cria o arquivo de log do dia. Essa função deve ser executada quando o SkyX não está conectado e for exatamente 11:00(UT), ou o horário escolhido para o início da execução. Esse processo é muito rápido comparado com outras operações de controle, demorando não mais de 1 segundo.
 
-\begin{lstlisting}
+```javascript
 function Connect_c()
 {
   var time = getTimeNow();
@@ -109,13 +109,13 @@ function Connect_c()
   TextFile.write("Conectado as " + horario + "\n");
   TextFile.close();
 }
-\end{lstlisting}
+```
 
-\subsubsection{Inicialização}
+## Inicialização
 
 Inicia o rastreamento do sol. Essa função dever ser executada quando o SkyX está conectado e for exatamente 11:00(UT). Pelo fato do processo de conexão ser muito rápido, não há necessidade de iniciar 1 ou 2 minuto(s) depois da conexão.
 
-\begin{lstlisting}
+```javascript
 function Initialize_c()
 {
   sky6RASCOMTele.FindHome();
@@ -126,13 +126,13 @@ function Initialize_c()
 
   WriteFileAndPrint("Iniciou o rastreamento as");
 }
-\end{lstlisting}
+```
 
-\subsubsection{Flip}
+## Flip
 
 Faz o flip, basicamente reiniciando o rastreamento. A única diferença de código entre a função Initialize\_c, é a inutilidade da função FindHome, visto que sua execução somente é necessária uma única vez por dia (desconsiderando problemas de conexão).
 
-\begin{lstlisting}
+```javascript
 function Flip_c()
 {
   var propriedade = GetRADec("Sun");
@@ -141,13 +141,13 @@ function Flip_c()
 
   WriteFileAndPrint("Completou o flip as");
 }
-\end{lstlisting}
+```
 
-\subsubsection{Desligamento}
+## Desligamento
 
 Desliga o rastreamento primeiro e depois vai para a posição de parking, desconectando logo em seguida. É executada quando o SkyX está conectado e já passou das 20:00(UT).
 
-\begin{lstlisting}
+```javascript
 function TurnOff_c()
 {
   SetTelescopeTracking(0, 1, 0, 0);
@@ -158,13 +158,13 @@ function TurnOff_c()
 
   WriteFileAndPrint("Desconectado as");
 }
-\end{lstlisting}
+```
 
-\subsubsection{Reconexão}
+## Reconexão
 
 Reconecta o telescópio e reinicia o rastreamento. Também executa a função FindHome, já que se o script for (re)iniciado depois das 11:00, este processo pode não ter sido realizado. É executada quando o SkyX não está conectado e a hora atual está entre o horário de execução.
 
-\begin{lstlisting}
+```javascript
 function Reconnect_c()
 {
   WriteFileAndPrint("(Re)conectando as");
@@ -175,13 +175,13 @@ function Reconnect_c()
     RestartTracking_c();
   }
 }
-\end{lstlisting}
+```
 
-\subsubsection{Reinicialização do tracking}
+## Reinicialização do tracking
 
 Reinicia o rastreamento. É executada na função de reconexão e quando o SkyX está conectado, não está fazendo o tracking e a hora atual está entre o horário de execução.
 
-\begin{lstlisting}
+```javascript
 function RestartTracking_c()
 {
   var propriedade = GetRADec("Sun");
@@ -191,4 +191,4 @@ function RestartTracking_c()
 
   WriteFileAndPrint("Reiniciou o rastreamento as");
 }
-\end{lstlisting}
+```
