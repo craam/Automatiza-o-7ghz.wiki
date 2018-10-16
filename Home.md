@@ -1,1 +1,1 @@
-Welcome to the Automatiza-o-7ghz wiki!
+O script está escrito em Javascript(ECMAScript), usando a biblioteca do TheSkyX. Características mais recentes do Javascript, como programação funcional, ou definição de classes, não estão presentes no SkyX.
