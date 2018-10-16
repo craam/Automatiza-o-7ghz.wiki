@@ -33,11 +33,11 @@ function PrintAndOut(text)
 }
 ```
 
-\subsubsection{Encontrando um objeto e pegando informações sobre ele}
+## Encontrando um objeto e pegando informações sobre ele
 
 Se é preciso pegar algum tipo de informação sobre um objeto x, a função Find(x) vai procurar esse objeto e escrever todas as informações que podem ser adquiridas sobre o mesmo.
 
-\begin{lstlisting}
+```javascript
 function Find(objectName)
 {
   // Numero de propriedades que um objeto tem.
@@ -58,13 +58,13 @@ function Find(objectName)
     }
   }
 }
-\end{lstlisting}
+```
 
-\subsubsection{Pegando a ascensão reta e a declinação do objeto}
+## Pegando a ascensão reta e a declinação do objeto
 
 Pega a ascensão reta e a declinação de algum objeto qualquer dentro do limite preestabelecido.
 
-\begin{lstlisting}
+```javascript
 function GetRADec(object)
 {
   if (!Sky6IsConnected()) {
@@ -86,11 +86,11 @@ function GetRADec(object)
 
   return {"ra": targetRA, "dec": targetDec};
 }
-\end{lstlisting}
+```
 
-\subsection{Funções de controle}
+# Funções de controle
 
-\subsubsection{Conexão}
+## Conexão
 
 Inicia a conexão entre o SkyX e a montagem e cria o arquivo de log do dia. Essa função deve ser executada quando o SkyX não está conectado e for exatamente 11:00(UT), ou o horário escolhido para o início da execução. Esse processo é muito rápido comparado com outras operações de controle, demorando não mais de 1 segundo.
 
